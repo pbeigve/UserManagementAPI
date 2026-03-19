@@ -1,0 +1,152 @@
+# UserManagement API - REST Client Tests
+# Use VS Code REST Client extension to run these requests
+# Install: https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+
+@baseUrl = http://localhost:5031
+
+### Health Check
+GET {{baseUrl}}/health
+
+### API Root Status
+GET {{baseUrl}}/
+
+### Get All Users
+GET {{baseUrl}}/api/users
+Accept: application/json
+
+### Get User by ID
+GET {{baseUrl}}/api/users/1
+Accept: application/json
+
+### Get Non-existent User (should return 404)
+GET {{baseUrl}}/api/users/99999
+Accept: application/json
+
+### Create New User
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "firstName": "RESTClient",
+    "lastName": "Test", 
+    "email": "restclient.test@example.com",
+    "phoneNumber": "+1-555-REST",
+    "department": "Testing",
+    "jobTitle": "REST Tester",
+    "isActive": true
+}
+
+### Create User with Duplicate Email (should return 409)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "firstName": "Duplicate",
+    "lastName": "Email",
+    "email": "john.doe@example.com",
+    "isActive": true
+}
+
+### Create User with Invalid Data (should return 400)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "firstName": "",
+    "email": "invalid-email"
+}
+
+### Update User (use ID from create response above)
+PUT {{baseUrl}}/api/users/7
+Content-Type: application/json
+Accept: application/json
+
+{
+    "jobTitle": "Senior REST Tester",
+    "department": "Advanced Testing",
+    "phoneNumber": "+1-555-UPDATED"
+}
+
+### Update Non-existent User (should return 404)
+PUT {{baseUrl}}/api/users/99999
+Content-Type: application/json
+Accept: application/json
+
+{
+    "firstName": "Updated"
+}
+
+### Check User Exists (HEAD request)
+HEAD {{baseUrl}}/api/users/1
+
+### Check Non-existent User (HEAD - should return 404)
+HEAD {{baseUrl}}/api/users/99999
+
+### Get Users by Department
+GET {{baseUrl}}/api/users/department/Engineering
+Accept: application/json
+
+### Get Users by Non-existent Department
+GET {{baseUrl}}/api/users/department/NonExistent
+Accept: application/json
+
+### Get Active Users
+GET {{baseUrl}}/api/users/active
+Accept: application/json
+
+### Delete User (use ID from create response)
+DELETE {{baseUrl}}/api/users/7
+Accept: application/json
+
+### Delete Non-existent User (should return 404)
+DELETE {{baseUrl}}/api/users/99999
+Accept: application/json
+
+### Test Complete CRUD Flow
+# Step 1: Create a user for testing
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+Accept: application/json
+
+{
+    "firstName": "CRUD",
+    "lastName": "Flow",
+    "email": "crud.flow.test@example.com",
+    "department": "Testing",
+    "jobTitle": "Flow Tester",
+    "isActive": true
+}
+
+###
+# Step 2: Get the created user (replace ID with response from above)
+GET {{baseUrl}}/api/users/8
+Accept: application/json
+
+###
+# Step 3: Update the user
+PUT {{baseUrl}}/api/users/8
+Content-Type: application/json
+Accept: application/json
+
+{
+    "jobTitle": "Senior Flow Tester",
+    "department": "Advanced Testing"
+}
+
+###
+# Step 4: Verify the update
+GET {{baseUrl}}/api/users/8
+Accept: application/json
+
+###
+# Step 5: Delete the user
+DELETE {{baseUrl}}/api/users/8
+Accept: application/json
+
+###
+# Step 6: Verify deletion (should return 404)
+GET {{baseUrl}}/api/users/8
+Accept: application/json
