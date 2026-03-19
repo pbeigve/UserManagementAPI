@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\PBEIGVED\\Documents\\repo\\testEnv\\examen\\UserManagementAPI\\UserManagementAPI.csproj": {}
+    "C:\\Users\\PBEIGVED\\Documents\\repo\\UserManagementAPI\\UserManagementAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\PBEIGVED\\Documents\\repo\\testEnv\\examen\\UserManagementAPI\\UserManagementAPI.csproj": {
+    "C:\\Users\\PBEIGVED\\Documents\\repo\\UserManagementAPI\\UserManagementAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\PBEIGVED\\Documents\\repo\\testEnv\\examen\\UserManagementAPI\\UserManagementAPI.csproj",
+        "projectUniqueName": "C:\\Users\\PBEIGVED\\Documents\\repo\\UserManagementAPI\\UserManagementAPI.csproj",
         "projectName": "UserManagementAPI",
-        "projectPath": "C:\\Users\\PBEIGVED\\Documents\\repo\\testEnv\\examen\\UserManagementAPI\\UserManagementAPI.csproj",
+        "projectPath": "C:\\Users\\PBEIGVED\\Documents\\repo\\UserManagementAPI\\UserManagementAPI.csproj",
         "packagesPath": "C:\\Users\\PBEIGVED\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\PBEIGVED\\Documents\\repo\\testEnv\\examen\\UserManagementAPI\\obj\\",
+        "outputPath": "C:\\Users\\PBEIGVED\\Documents\\repo\\UserManagementAPI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\PBEIGVED\\AppData\\Roaming\\NuGet\\NuGet.Config"
